@@ -1,0 +1,122 @@
+NET "led"					LOC = "P101"	| IOSTANDARD = LVCMOS33;
+NET "rst_n"					LOC = "P44"		| IOSTANDARD = LVCMOS33;
+NET "clk"					LOC = "P126"	| IOSTANDARD = LVCMOS33 | TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 20 ns HIGH 50%;
+
+# --- piny specjalne ---
+NET "ATARI_RESET"			LOC = "P74"		| IOSTANDARD = LVCMOS33 | PULLUP;   # HIGH = 65XE, LOW = 130XE
+NET "SIO_READY"				LOC = "P78"		| IOSTANDARD = LVCMOS33 | PULLUP;   # HIGH = LED miga, LOW = LED zgaszony
+
+# --- SIO do STM32 (linii READY nie ma w Atari) ---
+NET "sio_out"				LOC = "P79"		| IOSTANDARD = LVCMOS33 | SLEW = FAST | DRIVE = 8;
+NET "sio_in"				LOC = "P80"		| IOSTANDARD = LVCMOS33 | PULLUP;
+NET "sio_cmd"				LOC = "P75"		| IOSTANDARD = LVCMOS33 | SLEW = FAST | DRIVE = 8;
+
+# --- obsluga wstrzykiwania kodów PS2 do POKEY ---
+NET "spi_cs"				LOC = "P83"		| IOSTANDARD = LVCMOS33 | PULLUP;
+NET "spi_sck"				LOC = "P84"		| IOSTANDARD = LVCMOS33;
+NET "spi_mosi"				LOC = "P81"		| IOSTANDARD = LVCMOS33;
+NET "spi_miso"				LOC = "P82"		| IOSTANDARD = LVCMOS33;
+
+# --- obsluga Ex SPI ---
+NET "ex_spi_cs"				LOC = "P47"		| IOSTANDARD = LVCMOS33;
+NET "ex_spi_sck"			LOC = "P51"		| IOSTANDARD = LVCMOS33;
+NET "ex_spi_mosi"			LOC = "P50"		| IOSTANDARD = LVCMOS33;
+NET "ex_spi_miso"			LOC = "P48"		| IOSTANDARD = LVCMOS33;
+
+# Wybor wyjscia: bez zworki (podciagniecie do 3,3 V) = HDMI, zworka do masy = VGA
+NET "video_sel_n"			LOC = "P143"	| IOSTANDARD = LVCMOS33 | PULLUP;
+NET "hdmi_sel_n"			LOC = "P142" 	| IOSTANDARD = LVCMOS33 | PULLUP;
+NET "audio_sel_n"			LOC = "P141"	| IOSTANDARD = LVCMOS33 | PULLUP;
+
+# --- Audio POKEY ---
+# Teraz: przetwornik sigma-delta, 1 pin + filtr RC na zewnatrz
+NET "audio_out" 			LOC = "P55"		| IOSTANDARD = LVCMOS33 | SLEW = SLOW | DRIVE = 8;
+
+# I2S do PCM5102A (dziala rownolegle z audio_out)
+NET "i2s_bck"				LOC = "P138"	| IOSTANDARD = LVCMOS33 | SLEW = SLOW | DRIVE = 8;
+NET "i2s_lrck"				LOC = "P140"	| IOSTANDARD = LVCMOS33 | SLEW = SLOW | DRIVE = 8;
+NET "i2s_data"				LOC = "P139"	| IOSTANDARD = LVCMOS33 | SLEW = SLOW | DRIVE = 8;
+
+# --- Przyciski konsoli Atari (do masy) ---
+NET "btn_start"				LOC = "P56"		| IOSTANDARD = LVCMOS33 | PULLUP;
+NET "btn_select"			LOC = "P57"		| IOSTANDARD = LVCMOS33 | PULLUP;
+NET "btn_option"			LOC = "P58"		| IOSTANDARD = LVCMOS33 | PULLUP;
+NET "btn_reset"				LOC = "P59"		| IOSTANDARD = LVCMOS33 | PULLUP;
+
+# obsluga VGA	
+NET "vsync"					LOC = "P121"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "hsync"					LOC = "P120"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "red<2>"				LOC = "P133"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "red<1>"				LOC = "P134"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "red<0>"				LOC = "P137"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "green<2>"				LOC = "P127"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "green<1>"				LOC = "P131"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "green<0>"				LOC = "P132"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "blue<1>"				LOC = "P123"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "blue<0>"				LOC = "P124"	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+
+# HDMI (TMDS) - bank 0 (bank 1 nie obsluguje wyjsc TMDS_33)
+NET "tmds_d2_p"				LOC = "P119" 	| IOSTANDARD = TMDS_33;   # IO_L63P_SCP7_0
+NET "tmds_d2_n"				LOC = "P118" 	| IOSTANDARD = TMDS_33;   # IO_L63N_SCP6_0
+NET "tmds_d1_p"				LOC = "P117" 	| IOSTANDARD = TMDS_33;   # IO_L64P_SCP5_0
+NET "tmds_d1_n"				LOC = "P116" 	| IOSTANDARD = TMDS_33;   # IO_L64N_SCP4_0
+NET "tmds_d0_p"				LOC = "P115" 	| IOSTANDARD = TMDS_33;   # IO_L65P_SCP3_0
+NET "tmds_d0_n"				LOC = "P114" 	| IOSTANDARD = TMDS_33;   # IO_L65N_SCP2_0
+NET "tmds_clk_p"			LOC = "P112" 	| IOSTANDARD = TMDS_33;   # IO_L66P_SCP1_0
+NET "tmds_clk_n"			LOC = "P111" 	| IOSTANDARD = TMDS_33;   # IO_L66N_SCP0_0
+
+# Zegar Atari (PLL1), zegary obrazu (clk_pix, clk_2x) i zegar 50 MHz to domeny
+# asynchroniczne; przejscia (dzwiek HDMI, zlecenia pobrania linii w fb_read_x,
+# locked/hdmi_mode zmieniane raz po starcie) maja wlasna synchronizacje, wiec
+# wylaczamy je z analizy. Tryb obrazu (zworki) jest zatrzaskiwany raz po starcie.
+# Zegar pikseli: VGA 1024x768 65 MHz = 15,385 ns (HDMI: 26,667 / 40 MHz); zegar serializerow
+# do 130 MHz = 7,692 ns. ISE liczy PLL tylko dla konfiguracji startowej, wiec okresy
+# podajemy wprost.
+NET "clk_pix" TNM_NET = "grp_clk_pix";
+NET "clk_2x"  TNM_NET = "grp_clk_2x";
+TIMESPEC "TS_clk_pix" = PERIOD "grp_clk_pix" 15.385 ns HIGH 50%;
+TIMESPEC "TS_clk_2x"  = PERIOD "grp_clk_2x"  7.692 ns HIGH 50%;
+TIMESPEC "TS_50_to_gpix"  = FROM "clk" TO "grp_clk_pix" TIG;
+TIMESPEC "TS_50_to_g2x"   = FROM "clk" TO "grp_clk_2x" TIG;
+
+
+NET "sram_ce_n"				LOC = "P14"		| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_oe_n"				LOC = "P12"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;	
+NET "sram_we_n"				LOC = "P26"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+
+NET "sram_data<0>"			LOC = "P15"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_data<1>"			LOC = "P17"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_data<2>"			LOC = "P21"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_data<3>"			LOC = "P23"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_data<4>"			LOC = "P24"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_data<5>"			LOC = "P22"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_data<6>"			LOC = "P16"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_data<7>"			LOC = "P45"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+	
+# obsluga pamieci SRAM
+NET "sram_addr<0>"			LOC = "P1"   	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<1>"			LOC = "P5"   	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<2>"			LOC = "P7"   	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<3>"			LOC = "P9"   	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<4>"			LOC = "P11"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<5>"			LOC = "P29" 	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<6>"			LOC = "P32"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<7>"			LOC = "P34"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<8>"			LOC = "P41"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<9>"			LOC = "P43"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<10>"			LOC = "P40"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<11>"			LOC = "P35"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<12>"			LOC = "P33"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<13>"			LOC = "P30"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<14>"			LOC = "P27"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<15>"			LOC = "P10"  	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<16>"			LOC = "P8"   	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<17>"			LOC = "P6"   	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+NET "sram_addr<18>"			LOC = "P2"   	| IOSTANDARD = LVCMOS33 | SLEW = FAST;
+
+# Pamiec konfiguracyjna W25Q80 (piny dwufunkcyjne banku 2, po konfiguracji zwykle I/O)
+NET "fl_cs_n"			LOC = "P38"		| IOSTANDARD = LVCMOS33 | SLEW = SLOW | PULLUP;	# CS aktywny LOW - podciagniecie do VCC, pamiec nieaktywna gdy FPGA nie steruje
+NET "fl_sck"			LOC = "P70"		| IOSTANDARD = LVCMOS33 | SLEW = SLOW | PULLDOWN;	# CCLK
+NET "fl_mosi"			LOC = "P64"		| IOSTANDARD = LVCMOS33 | SLEW = SLOW;				# FPGA -> SI pamieci
+NET "fl_miso"			LOC = "P65"		| IOSTANDARD = LVCMOS33 | PULLUP;					# SO pamieci -> FPGA
