@@ -25,6 +25,7 @@ Projekt opisuję w serii filmów na YouTube oraz w wątku na forum Elektroda (u�
 | `H523USB.bin` | Firmware mikrokontrolera STM32H523. |
 | `main.ucf` | Plik ograniczeń ISE z przypisaniem pinów FPGA (SRAM, wideo HDMI/VGA, audio, SIO, SPI, przyciski) i zegarów. Dotyczy `atari65.*`; zgodny ze schematem v1.3. Służy do sprawdzenia, które wyprowadzenie układu obsługuje który sygnał, np. przy budowie własnej płytki, na której mają działać te bitstreamy. |
 | `atari-1_3HDMIv1.pdf` | Schemat płytki, wersja 1.3 z HDMI. |
+| `atari-1_3HDMIv1.zip` | Pliki Gerber płytki, wersja 1.3 z HDMI (format Eagle CAM, 4 warstwy miedzi, wymiary ok. 150 × 64 mm), zgodne ze schematem. Do użytku prywatnego i niekomercyjnego; sprzedaż płytek nie jest dozwolona. Na płytce jest nadruk z informacją o autorze. |
 | `KLAUS.XEX` | Test funkcjonalny procesora 6502 (Klaus Dormann). |
 | `BCDTEST.XEX` | Test trybu dziesiętnego (BCD) procesora 6502 (Bruce Clark). |
 | `ILLEGAL.XEX` | Test niedokumentowanych opkodów (Blargg, `instr_test-v5`) w wersji na Atari. |
@@ -83,7 +84,7 @@ Testy rozpowszechniam na zasadach licencji ich autorów (patrz `NOTICE.txt` w `t
 
 ### Licencja i zastrzeżenia
 
-- Pliki mojego autorstwa (bitstreamy, firmware, schemat, narzędzia) można używać **do celów prywatnych i niekomercyjnych**. Dalsze rozpowszechnianie dozwolone jest tylko w niezmienionej postaci razem z tym README. **Nie zgadzam się na jakiekolwiek zastosowanie komercyjne** tych plików i projektu, w tym na sprzedaż płytek, bitstreamów, firmware'u lub urządzeń z nich zbudowanych.
+- Pliki mojego autorstwa (bitstreamy, firmware, schemat, pliki Gerber, plik ograniczeń `main.ucf`, narzędzia) można używać **do celów prywatnych i niekomercyjnych**. Dalsze rozpowszechnianie dozwolone jest tylko w niezmienionej postaci razem z tym README. **Nie zgadzam się na jakiekolwiek zastosowanie komercyjne** tych plików i projektu, w tym na sprzedaż płytek, bitstreamów, firmware'u lub urządzeń z nich zbudowanych.
 - Pliki innych autorów (testy, AltirraOS, Altirra BASIC) podlegają licencjom ich autorów.
 - Wszystko udostępniam **bez żadnej gwarancji**, na własną odpowiedzialność użytkownika.
 - „Atari” i pozostałe nazwy są znakami towarowymi ich właścicieli. Używam ich wyłącznie do określenia zgodności. Projekt nie jest związany z Atari ani żadnym producentem.
@@ -111,6 +112,7 @@ I document the project in a YouTube series and in a thread on the Elektroda foru
 | `H523USB.bin` | Firmware for the STM32H523 microcontroller. |
 | `main.ucf` | ISE constraints file with the FPGA pin assignment (SRAM, HDMI/VGA video, audio, SIO, SPI, buttons) and clocks. It applies to `atari65.*` and matches schematic v1.3. It shows which device pin carries which signal, e.g. when building your own board that is meant to run these bitstreams. |
 | `atari-1_3HDMIv1.pdf` | Board schematic, version 1.3 with HDMI. |
+| `atari-1_3HDMIv1.zip` | Gerber files of the board, version 1.3 with HDMI (Eagle CAM output, 4 copper layers, about 150 × 64 mm), matching the schematic. For private, non-commercial use only; selling boards is not permitted. The board carries a silkscreen notice with the author's details. |
 | `KLAUS.XEX` | 6502 functional test (Klaus Dormann). |
 | `BCDTEST.XEX` | 6502 decimal-mode (BCD) test (Bruce Clark). |
 | `ILLEGAL.XEX` | Undocumented-opcode test (Blargg, `instr_test-v5`), Atari version. |
@@ -169,7 +171,7 @@ I distribute the tests under their authors' licences (see `NOTICE.txt` in `tests
 
 ### Licence and disclaimers
 
-- The files I authored (bitstreams, firmware, schematic, tools) may be used **for private, non-commercial purposes**. Redistribution is allowed only unmodified and together with this README. **I do not agree to any commercial use** of these files and of the project, including selling boards, bitstreams, firmware or devices built from them.
+- The files I authored (bitstreams, firmware, schematic, Gerber files, the `main.ucf` constraints file, tools) may be used **for private, non-commercial purposes**. Redistribution is allowed only unmodified and together with this README. **I do not agree to any commercial use** of these files and of the project, including selling boards, bitstreams, firmware or devices built from them.
 - Files by other authors (tests, AltirraOS, Altirra BASIC) are covered by their authors' licences.
 - Everything is provided **without any warranty**, at the user's own risk.
 - "Atari" and other names are trademarks of their owners. I use them only to indicate compatibility. This project is not affiliated with Atari or any manufacturer.
