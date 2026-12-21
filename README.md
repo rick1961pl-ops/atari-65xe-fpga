@@ -27,15 +27,15 @@ Projekt opisuję w serii filmów na YouTube oraz w wątku na forum Elektroda (u�
 | `KLAUS.XEX` | Test funkcjonalny procesora 6502 (Klaus Dormann). |
 | `BCDTEST.XEX` | Test trybu dziesiętnego (BCD) procesora 6502 (Bruce Clark). |
 | `ILLEGAL.XEX` | Test niedokumentowanych opkodów (Blargg, `instr_test-v5`) w wersji na Atari. |
-| `tests_src.zip` | Źródła testów i nakładki dla Atari, wraz z informacją o autorach i licencjach (`NOTICE.txt`). || `Altirra-LICENSE.txt` | Tekst licencji AltirraOS i Altirra BASIC (z dystrybucji Altirry). |
+| `tests_src.zip` | Źródła testów i nakładki dla Atari, wraz z informacją o autorach i licencjach (`NOTICE.txt`). |
 | `xexrun.zip` | Kompletny katalog projektu (VS Code) mojego narzędzia do wysyłania plików `.XEX` na Atari przez port szeregowy, wraz ze źródłami. |
 | `player.zip` | Kompletny katalog projektu (VS Code, `cc65`) mojego odtwarzacza plików WAV na Atari, wraz ze źródłami. |
 
 ### ROM-y systemowe
 
-W bitstreamie użyte są **AltirraOS** (system operacyjny XL/XE) oraz **Altirra BASIC 1.59**, autor: Avery Lee. Są to wolne zamienniki, stworzone właśnie po to, żeby nie zależeć od praw autorskich do oryginalnych ROM-ów Atari. **Oryginalne ROM-y Atari nie są częścią tego repozytorium ani żadnego opublikowanego pliku.** Warunki licencji AltirraOS i Altirra BASIC określa ich autor; tekst licencji znajduje się w pliku `Altirra-LICENSE.txt` (dołączony z dystrybucji Altirry).
+W bitstreamie użyte są **AltirraOS** (system operacyjny XL/XE) oraz **Altirra BASIC 1.59**, autor: Avery Lee. Są to wolne zamienniki, stworzone właśnie po to, żeby nie zależeć od praw autorskich do oryginalnych ROM-ów Atari. **Oryginalne ROM-y Atari nie są częścią tego repozytorium ani żadnego opublikowanego pliku.** Prawa autorskie do AltirraOS i Altirra BASIC należą do Avery'ego Lee, a warunki ich licencji określa autor; informacje o licencji: https://www.virtualdub.org/altirra.html. Nie zmieniałem tych ROM-ów.
 
-Różnica względem oryginalnego OS: bajt rewizji w `$FFF7` ma wartość 0 (w oryginalnym OS rewizja 2 jest równa 2). Programy, które odczytują rewizję OS, mogą się różnić.
+Różnica względem oryginalnego OS: bajt rewizji w `$FFF7` ma wartość 0 (oryginalny OS w rewizji 2 zwraca tam wartość 2). Programy, które odczytują rewizję OS, mogą się różnić.
 
 ### Testy procesora
 
@@ -101,13 +101,13 @@ I document the project in a YouTube series and in a thread on the Elektroda foru
 | `KLAUS.XEX` | 6502 functional test (Klaus Dormann). |
 | `BCDTEST.XEX` | 6502 decimal-mode (BCD) test (Bruce Clark). |
 | `ILLEGAL.XEX` | Undocumented-opcode test (Blargg, `instr_test-v5`), Atari version. |
-| `tests_src.zip` | Sources of the tests and of the Atari wrapper, with authors and licences (`NOTICE.txt`). || `Altirra-LICENSE.txt` | Licence text of AltirraOS and Altirra BASIC (from the Altirra distribution). |
+| `tests_src.zip` | Sources of the tests and of the Atari wrapper, with authors and licences (`NOTICE.txt`). |
 | `xexrun.zip` | Complete VS Code project directory of my tool for sending `.XEX` files to the Atari over a serial port, with sources. |
 | `player.zip` | Complete VS Code (`cc65`) project directory of my WAV player for the Atari, with sources. |
 
 ### System ROMs
 
-The bitstream uses **AltirraOS** (XL/XE operating system) and **Altirra BASIC 1.59** by Avery Lee. They are free replacements created specifically to avoid depending on the copyright of the original Atari ROMs. **Original Atari ROMs are not part of this repository or of any published file.** The terms are set by the author; the licence text is in `Altirra-LICENSE.txt` (from the Altirra distribution).
+The bitstream uses **AltirraOS** (XL/XE operating system) and **Altirra BASIC 1.59** by Avery Lee. They are free replacements created specifically to avoid depending on the copyright of the original Atari ROMs. **Original Atari ROMs are not part of this repository or of any published file.** Copyright of AltirraOS and Altirra BASIC belongs to Avery Lee and the licence terms are set by the author; licence information: https://www.virtualdub.org/altirra.html. These ROMs were not modified.
 
 Difference from the original OS: the revision byte at `$FFF7` is 0 (the original revision 2 OS reports 2). Programs that read the OS revision may behave differently.
 
