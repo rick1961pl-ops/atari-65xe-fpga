@@ -31,6 +31,8 @@ Projekt opisuję w serii filmów na YouTube oraz w wątku na forum Elektroda (u�
 | `ILLEGAL.XEX` | Test niedokumentowanych opkodów (Blargg, `instr_test-v5`) w wersji na Atari. |
 | `tests_src.zip` | Źródła testów i nakładki dla Atari, wraz z informacją o autorach i licencjach (`NOTICE.txt`). |
 | `xexrun.zip` | Kompletny katalog projektu (VS Code) mojego narzędzia do wysyłania plików `.XEX` na Atari przez port szeregowy, wraz ze źródłami. |
+| `loadcopy.exe` | Program na PC (Windows) do wymiany plików z kartą SD w STM32 przez port COM (wysyłanie, pobieranie, aktualizacja firmware STM32) oraz do pracy z obrazami dysków ATR (lista plików, dodawanie, wyjmowanie, usuwanie, nowy obraz, kontrola). |
+| `loadcopy-instrukcja.pdf` | Instrukcja obsługi programu `loadcopy.exe` (po polsku). |
 | `player.zip` | Kompletny katalog projektu (VS Code, `cc65`) mojego odtwarzacza plików WAV na Atari, wraz ze źródłami. |
 
 ### Pliki `.bit` i `.bin` – czym się różnią
@@ -118,6 +120,8 @@ I document the project in a YouTube series and in a thread on the Elektroda foru
 | `ILLEGAL.XEX` | Undocumented-opcode test (Blargg, `instr_test-v5`), Atari version. |
 | `tests_src.zip` | Sources of the tests and of the Atari wrapper, with authors and licences (`NOTICE.txt`). |
 | `xexrun.zip` | Complete VS Code project directory of my tool for sending `.XEX` files to the Atari over a serial port, with sources. |
+| `loadcopy.exe` | PC program (Windows) for exchanging files with the SD card in the STM32 over a COM port (sending, downloading, STM32 firmware update) and for working with ATR disk images (list, add, extract, delete, new image, check). |
+| `loadcopy-instrukcja.pdf` | User manual of `loadcopy.exe` (in Polish). |
 | `player.zip` | Complete VS Code (`cc65`) project directory of my WAV player for the Atari, with sources. |
 
 ### `.bit` vs `.bin` files
