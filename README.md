@@ -23,6 +23,7 @@ Projekt opisuję w serii filmów na YouTube oraz w wątku na forum Elektroda (u�
 | `atari65.bit`, `atari65.bin` | Bitstream FPGA komputera Atari. **Zawiera AltirraOS i Altirra BASIC, nie oryginalne ROM-y Atari.** |
 | `testHDMI.bit`, `testHDMI.bin` | Bitstream z obrazem testowym HDMI/VGA (sprawdzenie wyjścia obrazu niezależnie od komputera Atari). Ta sama zawartość w dwóch formatach (patrz niżej). |
 | `H523USB.bin` | Firmware mikrokontrolera STM32H523. |
+| `main.ucf` | Plik ograniczeń ISE z przypisaniem pinów FPGA (SRAM, wideo HDMI/VGA, audio, SIO, SPI, przyciski) i zegarów. Dotyczy `atari65.*`; zgodny ze schematem v1.3. Służy do sprawdzenia, które wyprowadzenie układu obsługuje który sygnał, np. przy budowie własnej płytki, na której mają działać te bitstreamy. |
 | `atari-1_3HDMIv1.pdf` | Schemat płytki, wersja 1.3 z HDMI. |
 | `KLAUS.XEX` | Test funkcjonalny procesora 6502 (Klaus Dormann). |
 | `BCDTEST.XEX` | Test trybu dziesiętnego (BCD) procesora 6502 (Bruce Clark). |
@@ -108,6 +109,7 @@ I document the project in a YouTube series and in a thread on the Elektroda foru
 | `atari65.bit`, `atari65.bin` | FPGA bitstream of the Atari computer. **It contains AltirraOS and Altirra BASIC, not original Atari ROMs.** |
 | `testHDMI.bit`, `testHDMI.bin` | Bitstream with an HDMI/VGA test pattern (checks the video output independently of the Atari core). The same content in two formats (see below). |
 | `H523USB.bin` | Firmware for the STM32H523 microcontroller. |
+| `main.ucf` | ISE constraints file with the FPGA pin assignment (SRAM, HDMI/VGA video, audio, SIO, SPI, buttons) and clocks. It applies to `atari65.*` and matches schematic v1.3. It shows which device pin carries which signal, e.g. when building your own board that is meant to run these bitstreams. |
 | `atari-1_3HDMIv1.pdf` | Board schematic, version 1.3 with HDMI. |
 | `KLAUS.XEX` | 6502 functional test (Klaus Dormann). |
 | `BCDTEST.XEX` | 6502 decimal-mode (BCD) test (Bruce Clark). |
